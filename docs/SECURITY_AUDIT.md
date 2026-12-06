@@ -11,7 +11,7 @@
 | 已知组件漏洞 | OSV API，对 CycloneDX 实际解析出的 Maven 组件查询 | 29 项组件，0 个有效公告匹配 |
 | 开源许可元数据 | CycloneDX 2.9.3、父 POM 及通知复核 | 29 项均识别到许可证声明 |
 | 密钥扫描 | Gitleaks 8.30.1，遮盖输出 | 工作目录和提交历史均为 0 命中 |
-| 源码/字体策略 | `tools/check_source.py` | 0 违反项 |
+| 源码/字体核对 | 公开前独立执行的检查（历史记录） | 0 违反项 |
 | JavaScript 语法 | `node --check` | 通过 |
 | 原工程保护 | 修改前后 SHA-256 比对 | 结果见 `original-integrity.json` |
 
@@ -49,11 +49,7 @@ CycloneDX 插件在尝试获取 JavaFX 许可证正文时曾得到“404: Not Fo
 
 ```shell
 mvn verify "-Psecurity,sbom"
-python tools/check_source.py
 node --check src/main/resources/app.js
-python tools/audit_dependencies.py
-python tools/run_gitleaks.py --directory
-python tools/run_gitleaks.py
 ```
 
-CI 在 push 和 PR 时重新执行检查，网络或扫描服务失败会报告失败，不会被当成“无漏洞”。依赖更新后，应重新生成审计快照，不能沿用本次日期冒充新的扫描结果。
+当前 CI 在 push 和 PR 时重新执行 Java 构建、回归测试、SpotBugs/FindSecBugs、CycloneDX 和前端语法检查。不参与 Java 项目的独立辅助脚本已删除，仓库不需要 Python 环境。上文 OSV、Gitleaks 和字体检查结果保留为本次发布的历史证据，并非当前 CI 的持续检查结果。依赖更新后，应另行复查已知漏洞、密钥和许可证，不能沿用本次日期冒充新的扫描结果。

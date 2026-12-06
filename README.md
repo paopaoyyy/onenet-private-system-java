@@ -37,7 +37,7 @@ DeviceAdapter → OneNetDeviceAdapter → OneNET 泛协议 SDK
 
 在 IDEA 中运行 `io.github.paopaoyyy.onenet.PrivateSystem`，工作目录设为项目根目录。也可传入单个配置路径：`java -jar target/onenet-private-system.jar /path/to/config.properties`。配置和代码变更后重新构建、重启。
 
-生成本地随机口令可运行：`python -c "import secrets; print(secrets.token_urlsafe(32))"`。把结果写入本机配置，并在页面中填写相同值；它与 OneNET Key 是不同的凭据。不要把真实口令放入命令行参数、截图或 Git。
+本地口令应使用至少 24 位随机字符，写入本机配置，并在页面中填写相同值；它与 OneNET Key 是不同的凭据。不要把真实口令放入命令行参数、截图或 Git。
 
 ## OneNET 平台配置
 
@@ -114,7 +114,7 @@ DeviceAdapter → OneNetDeviceAdapter → OneNET 泛协议 SDK
 | `OneNetDeviceAdapter` | 官方 SDK 调用及双向设备身份映射 |
 | `SdkLogging` | 日志接入、凭据隐藏、换行清理 |
 
-先阅读入口，再看 HTTP 校验与数据转换，最后看 SDK 适配器。Java 方法、JS 函数和审计工具函数有中文注释。
+先阅读入口，再看 HTTP 校验与数据转换，最后看 SDK 适配器。Java 方法和 JS 函数有中文注释。
 
 更换物模型名称只改配置；增加新的采样类型时同步修改 `Telemetry`、`DeviceCommand`、映射、页面和测试；更换平台时实现 `DeviceAdapter`。当前为单设备温湿度项目，多设备需要增加设备注册表和按设备串行控制，不能仅把鉴权或校验删除。
 
@@ -122,13 +122,12 @@ DeviceAdapter → OneNetDeviceAdapter → OneNET 泛协议 SDK
 
 ```shell
 mvn verify "-Psecurity,sbom"
-python tools/check_source.py
 node --check src/main/resources/app.js
-python tools/audit_dependencies.py
-gitleaks git --redact --report-format json --report-path target/gitleaks.json
 ```
 
-`security` 使用 SpotBugs + FindSecBugs；`sbom` 生成 CycloneDX `target/bom.json`，包含运行和测试依赖。OSV 只接收公开组件名与版本，不读取代码、配置或密钥。网络失败、已知漏洞命中或许可证元数据缺失均导致脚本失败。
+`security` 通过 Maven 使用 SpotBugs + FindSecBugs；`sbom` 生成 CycloneDX `target/bom.json`，包含运行和测试依赖及许可证声明。CI 自动执行 Java 构建、回归测试、静态安全扫描、SBOM 生成及前端语法检查。
+
+公开前单独执行的依赖漏洞查询、字体检查和密钥扫描结果保存在审计报告中，属于该次发布的历史记录，不代表当前 CI 持续执行这些检查。仓库不包含独立审计脚本，也不需要 Python 环境。
 
 自动测试在随机本机端口运行，不需要 OneNET 账号。测试替身仅位于 `src/test`，不打入应用 JAR；应用没有本地模拟模式。升级依赖后的此公开版本仍须使用你自己的测试设备完成一次真实平台联调；本仓库未重连个人实例，以免打断原项目会话。
 
