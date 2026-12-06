@@ -10,7 +10,7 @@
 | Java 静态安全扫描 | SpotBugs 4.10.5 + FindSecBugs 1.14.0，Max/Low | 最终 0 告警、0 分析错误；没有告警排除规则 |
 | 已知组件漏洞 | OSV API，对 CycloneDX 实际解析出的 Maven 组件查询 | 29 项组件，0 个有效公告匹配 |
 | 开源许可元数据 | CycloneDX 2.9.3、父 POM 及通知复核 | 29 项均识别到许可证声明 |
-| 目录密钥扫描 | Gitleaks 8.30.1，遮盖输出 | 0 命中；另在提交后检查完整 Git 历史 |
+| 密钥扫描 | Gitleaks 8.30.1，遮盖输出 | 工作目录和提交历史均为 0 命中 |
 | 源码/字体策略 | `tools/check_source.py` | 0 违反项 |
 | JavaScript 语法 | `node --check` | 通过 |
 | 原工程保护 | 修改前后 SHA-256 比对 | 结果见 `original-integrity.json` |

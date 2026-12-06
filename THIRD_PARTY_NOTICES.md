@@ -18,6 +18,8 @@
 
 `licenses/` 保存通用许可文本及取得的组件通知。原始组件不经修改，由 Maven 下载到 `target/lib/`，不会提交到 GitHub 或本次源码压缩包。若日后发布可运行二进制、修改第三方组件或进行商业再分发，应一并保留通知、原许可证以及适用的源码获取说明，重新复核完整发行物。
 
+通用 Apache-2.0、EPL-2.0、LGPL-2.1-only 和 MIT 文本从 [SPDX 官方许可证数据](https://github.com/spdx/license-list-data/tree/main/text) 获取并校验为 UTF-8，避免元数据附带正文的编码异常。具体组件的通知仍按组件原文保留。
+
 JavaFX Base 仅用于兼容 SDK 引用的 `javafx.util.Pair`，不包含 JavaFX Graphics、Controls 或应用字体。它的 Classpath Exception 需连同 GPL 说明一起阅读，不能删掉附加许可，也不能把 JavaFX 本身重新标为 Apache-2.0。
 
 ## 字体和前端资源核对
