@@ -1,0 +1,8 @@
+{
+  "tool": "SpotBugs 4.10.5 + FindSecBugs 1.14.0",
+  "effort": "Max",
+  "threshold": "Low",
+  "bug_count": 0,
+  "analysis_errors": 0,
+  "exclusions": []
+}

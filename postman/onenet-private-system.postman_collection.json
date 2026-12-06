@@ -1,0 +1,202 @@
+{
+  "info": {
+    "name": "OneNET Private System — HTTP API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8090"
+    },
+    {
+      "key": "device_id",
+      "value": "room-01"
+    },
+    {
+      "key": "local_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 代理上线",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/device",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Device-Id",
+            "value": "{{device_id}}"
+          },
+          {
+            "key": "X-Local-Token",
+            "value": "{{local_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"online\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "02 上报温湿度",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/device",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Device-Id",
+            "value": "{{device_id}}"
+          },
+          {
+            "key": "X-Local-Token",
+            "value": "{{local_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"report\",\n  \"temperature\": 28.6,\n  \"humidity\": 62.3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "03 代理下线",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/device",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Device-Id",
+            "value": "{{device_id}}"
+          },
+          {
+            "key": "X-Local-Token",
+            "value": "{{local_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"offline\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "04 错误本地口令",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/device",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Device-Id",
+            "value": "{{device_id}}"
+          },
+          {
+            "key": "X-Local-Token",
+            "value": "invalid-demo-token"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"report\",\n  \"temperature\": 28.6,\n  \"humidity\": 62.3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "05 湿度超出范围",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/device",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Device-Id",
+            "value": "{{device_id}}"
+          },
+          {
+            "key": "X-Local-Token",
+            "value": "{{local_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"report\",\n  \"temperature\": 28.6,\n  \"humidity\": 101\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "06 拒绝未定义字段",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/device",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Device-Id",
+            "value": "{{device_id}}"
+          },
+          {
+            "key": "X-Local-Token",
+            "value": "{{local_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"report\",\n  \"temperature\": 28.6,\n  \"humidity\": 62.3,\n  \"undefined_property\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

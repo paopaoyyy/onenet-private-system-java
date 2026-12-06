@@ -1,0 +1,23 @@
+[
+  {
+    "name": "io.github.paopaoyyy.onenet.ConfigurationAndLoggingTest",
+    "tests": "3",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.paopaoyyy.onenet.DeviceCommandTest",
+    "tests": "20",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.paopaoyyy.onenet.DeviceHttpServerTest",
+    "tests": "8",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0"
+  }
+]

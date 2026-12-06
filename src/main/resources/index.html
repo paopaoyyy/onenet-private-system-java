@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设备数据接入</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">DEVICE CONSOLE</p>
+        <h1>设备数据接入</h1>
+        <p class="subtitle">连接私有设备，将采样数据同步至 OneNET。</p>
+      </div>
+      <p class="mode">OneNET 泛协议</p>
+    </header>
+    <div class="layout">
+      <form id="device-form" class="panel" method="post" novalidate>
+        <fieldset aria-labelledby="access-title">
+          <div class="section-title"><span class="step" aria-hidden="true">01</span><h2 id="access-title">设备连接</h2></div>
+          <div class="fields">
+            <div>
+              <label for="device">设备编号</label>
+              <input id="device" required spellcheck="false" placeholder="例如 room-01" aria-describedby="device-hint">
+              <small id="device-hint">填写 local.device.id 对应的编号。</small>
+            </div>
+            <div>
+              <label for="token">本地接入口令</label>
+              <input id="token" type="password" required autocomplete="off" placeholder="填写本地配置中的口令" aria-describedby="token-hint">
+              <small id="token-hint">与 local.token 一致，用于本地请求校验。</small>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset aria-labelledby="data-title">
+          <div class="section-title"><span class="step" aria-hidden="true">02</span><h2 id="data-title">采样数据</h2></div>
+          <div class="fields">
+            <div>
+              <label for="temperature">温度（℃）</label>
+              <input id="temperature" type="number" min="-40" max="125" step="any" required value="28.6">
+            </div>
+            <div>
+              <label for="humidity">湿度（%）</label>
+              <input id="humidity" type="number" min="0" max="100" step="any" required value="62.3">
+            </div>
+            <div class="wide">
+              <label for="sample-time">采样时间<span class="optional">可选</span></label>
+              <input id="sample-time" inputmode="numeric" pattern="[0-9]{13}"
+                     maxlength="13" placeholder="13 位毫秒时间戳" aria-describedby="time-hint">
+              <small id="time-hint">留空时使用服务器收到请求的时间。</small>
+            </div>
+          </div>
+        </fieldset>
+        <div class="actions">
+          <button type="button" data-action="online">设备上线</button>
+          <button type="submit" class="primary">上报数据</button>
+          <button type="button" data-action="offline">设备下线</button>
+        </div>
+        <small class="action-hint">操作顺序：设备上线 → 上报数据 → 设备下线</small>
+      </form>
+
+      <section class="panel result-panel" aria-labelledby="result-title">
+        <div class="result-head"><h2 id="result-title">请求结果</h2><span class="live-label">RESPONSE</span></div>
+        <p id="status" class="status" role="status" aria-live="polite">准备就绪，等待操作</p>
+        <p class="result-guide">首次使用请先让设备上线，再提交温湿度。请求完成后，可在此查看响应，并前往 OneNET 属性页核对数据。</p>
+        <p id="sample-result" class="result-meta" hidden></p>
+        <details id="raw-result" hidden>
+          <summary>查看响应 JSON</summary>
+          <pre id="response"></pre>
+        </details>
+      </section>
+    </div>
+    <footer>私有系统 HTTP 接入 · OneNET 泛协议</footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<configuration>
+  <!-- 仅使用本地静态配置；不使用远程配置、条件代码或网络日志接收器。 -->
+  <appender name="STDERR" class="ch.qos.logback.core.ConsoleAppender">
+    <target>System.err</target><encoder><pattern>%d{HH:mm:ss} %-5level %msg%n</pattern></encoder>
+  </appender>
+  <logger name="io.github.paopaoyyy.onenet" level="INFO"/>
+  <root level="WARN"><appender-ref ref="STDERR"/></root>
+</configuration>

@@ -1,0 +1,57 @@
+[
+  {
+    "type": "THROWS_METHOD_THROWS_CLAUSE_BASIC_EXCEPTION",
+    "priority": "3",
+    "class": "io.github.paopaoyyy.onenet.DeviceAdapter"
+  },
+  {
+    "type": "THROWS_METHOD_THROWS_CLAUSE_BASIC_EXCEPTION",
+    "priority": "3",
+    "class": "io.github.paopaoyyy.onenet.DeviceAdapter"
+  },
+  {
+    "type": "THROWS_METHOD_THROWS_CLAUSE_BASIC_EXCEPTION",
+    "priority": "3",
+    "class": "io.github.paopaoyyy.onenet.DeviceAdapter"
+  },
+  {
+    "type": "CRLF_INJECTION_LOGS",
+    "priority": "3",
+    "class": "io.github.paopaoyyy.onenet.DeviceHttpServer"
+  },
+  {
+    "type": "IMPROPER_UNICODE",
+    "priority": "3",
+    "class": "io.github.paopaoyyy.onenet.DeviceHttpServer"
+  },
+  {
+    "type": "REC_CATCH_EXCEPTION",
+    "priority": "3",
+    "class": "io.github.paopaoyyy.onenet.DeviceHttpServer"
+  },
+  {
+    "type": "CRLF_INJECTION_LOGS",
+    "priority": "2",
+    "class": "io.github.paopaoyyy.onenet.OneNetDeviceAdapter"
+  },
+  {
+    "type": "REC_CATCH_EXCEPTION",
+    "priority": "3",
+    "class": "io.github.paopaoyyy.onenet.PrivateSystem"
+  },
+  {
+    "type": "CRLF_INJECTION_LOGS",
+    "priority": "3",
+    "class": "io.github.paopaoyyy.onenet.SdkLogging"
+  },
+  {
+    "type": "CRLF_INJECTION_LOGS",
+    "priority": "3",
+    "class": "io.github.paopaoyyy.onenet.SdkLogging"
+  },
+  {
+    "type": "REC_CATCH_EXCEPTION",
+    "priority": "3",
+    "class": "io.github.paopaoyyy.onenet.SdkLogging"
+  }
+]
